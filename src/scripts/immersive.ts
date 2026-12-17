@@ -385,6 +385,19 @@ async function initHeroScene() {
 
   const renderer = createRenderer(THREE, canvas);
   if (!renderer) return;
+  let webglAvailable = true;
+  const onContextLost = (event: Event) => {
+    event.preventDefault();
+    webglAvailable = false;
+    hero.classList.remove('has-webgl');
+    console.warn('The hero WebGL context was lost; showing the animated CSS fallback.');
+  };
+  const onContextRestored = () => {
+    webglAvailable = true;
+    hero.classList.add('has-webgl');
+  };
+  canvas.addEventListener('webglcontextlost', onContextLost);
+  canvas.addEventListener('webglcontextrestored', onContextRestored);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
@@ -482,6 +495,7 @@ async function initHeroScene() {
 
   const startTime = performance.now();
   const renderFrame = () => {
+    if (!webglAvailable || renderer.getContext().isContextLost()) return;
     const elapsed = (performance.now() - startTime) / 1000;
     torus.rotation.z = elapsed * 0.2;
     ring.rotation.z = 0.45 + elapsed * 0.14;
@@ -502,6 +516,8 @@ async function initHeroScene() {
   const loopStarted = startSceneLoop(canvas, renderFrame, () => {
     hero.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('resize', resize);
+    canvas.removeEventListener('webglcontextlost', onContextLost);
+    canvas.removeEventListener('webglcontextrestored', onContextRestored);
     disposeScene(THREE, scene);
     renderer.dispose();
   });
@@ -532,6 +548,19 @@ async function initRitualScene() {
     section.classList.add('is-static');
     return;
   }
+  let webglAvailable = true;
+  const onContextLost = (event: Event) => {
+    event.preventDefault();
+    webglAvailable = false;
+    stage.classList.remove('has-webgl');
+    console.warn('The scroll-driven WebGL context was lost; showing the animated CSS fallback.');
+  };
+  const onContextRestored = () => {
+    webglAvailable = true;
+    stage.classList.add('has-webgl');
+  };
+  canvas.addEventListener('webglcontextlost', onContextLost);
+  canvas.addEventListener('webglcontextrestored', onContextRestored);
   const compact = window.matchMedia('(max-width: 720px)').matches;
 
   const scene = new THREE.Scene();
@@ -618,6 +647,7 @@ async function initRitualScene() {
   window.addEventListener('resize', resize, { passive: true });
 
   const renderFrame = () => {
+    if (!webglAvailable || renderer.getContext().isContextLost()) return;
     progress += (targetProgress - progress) * 0.075;
     if (Math.abs(targetProgress - progress) < 0.0005) progress = targetProgress;
     const elapsed = performance.now() / 1000;
@@ -641,6 +671,8 @@ async function initRitualScene() {
   const loopStarted = startSceneLoop(canvas, renderFrame, () => {
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('resize', resize);
+    canvas.removeEventListener('webglcontextlost', onContextLost);
+    canvas.removeEventListener('webglcontextrestored', onContextRestored);
     if (measurementFrame !== null) window.cancelAnimationFrame(measurementFrame);
     disposeScene(THREE, scene);
     renderer.dispose();

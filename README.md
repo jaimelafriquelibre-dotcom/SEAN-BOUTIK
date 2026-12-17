@@ -24,9 +24,13 @@ npm run build
 npm run preview
 ```
 
-Le dossier `dist/` peut être déployé sur un hébergement statique. Les contrôles et les cartes ont des formes arrondies, des retours tactiles et une attraction magnétique réservée aux pointeurs précis; les transitions entre pages et les animations 3D se désactivent ou s'allègent selon les capacités du navigateur et les préférences de mouvement.
+Le dossier `dist/` peut être déployé sur un hébergement statique. Les contrôles et les cartes ont des formes arrondies, des retours tactiles et une attraction magnétique réservée aux pointeurs précis; les transitions entre pages et les animations 3D s’adaptent aux capacités du navigateur, avec un repli CSS si WebGL échoue ou perd son contexte.
 
-Le fichier `public/_headers` définit les en-têtes de sécurité pour les plateformes compatibles, notamment Cloudflare Pages. La CSP n’autorise pas les styles en ligne; ajouter des services ou domaines externes nécessite une révision ciblée de la politique. Le flacon 3D d’accueil utilise un rendu réduit sur mobile; la scène liée au défilement reste statique sur petit écran et toutes les scènes WebGL s’effacent lorsque `prefers-reduced-motion` est actif.
+L’application est installable comme PWA et met en cache une page hors ligne et les ressources visitées. Le fichier `public/_headers` définit les en-têtes de sécurité pour Cloudflare Pages; la CSP n’autorise pas les styles en ligne. Les scènes WebGL s’effacent et le mouvement se réduit lorsque `prefers-reduced-motion` est actif.
+
+## Application installable (PWA)
+
+Le manifeste et le service worker rendent SEAN installable et fournissent une page hors ligne ainsi qu’un cache réseau pour les pages et ressources visitées. Le bouton d’installation apparaît lorsque le navigateur propose son invite native; sur iPhone/iPad, utiliser **Partager → Sur l’écran d’accueil**. L’installation et le service worker nécessitent HTTPS (ou `localhost` en développement).
 
 ## Fichiers à personnaliser
 
