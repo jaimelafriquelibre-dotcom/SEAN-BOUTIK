@@ -9,6 +9,12 @@ const PRECACHE_URLS = [
   '/icons/sean-pwa-512.png',
   '/icons/sean-pwa-maskable-512.png'
 ];
+const OFFLINE_URL = new URL('/offline.html', self.location.origin);
+const HOME_URL = new URL('/', self.location.origin);
+
+async function getNavigationFallback(cache) {
+  return (await cache.match(OFFLINE_URL)) || (await cache.match(HOME_URL));
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -43,7 +49,7 @@ async function fetchAndCache(request) {
     if (cachedResponse) return cachedResponse;
 
     if (request.mode === 'navigate') {
-      const offlineResponse = await cache.match('/offline.html');
+      const offlineResponse = await getNavigationFallback(cache);
       if (offlineResponse) return offlineResponse;
     }
     throw error;
