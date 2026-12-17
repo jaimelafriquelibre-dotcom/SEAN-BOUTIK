@@ -317,7 +317,12 @@ function disposeScene(THREE: typeof import('three'), scene: import('three').Scen
   materials.forEach((material) => material.dispose());
 }
 
-function startSceneLoop(canvas: HTMLCanvasElement, renderFrame: () => void, dispose: () => void): boolean {
+function startSceneLoop(
+  canvas: HTMLCanvasElement,
+  renderFrame: () => void,
+  dispose: () => void,
+  animate = true
+): boolean {
   if (!('IntersectionObserver' in window)) {
     dispose();
     return false;
@@ -331,12 +336,13 @@ function startSceneLoop(canvas: HTMLCanvasElement, renderFrame: () => void, disp
     frameId = null;
     if (disposed || !visible || document.hidden) return;
     renderFrame();
-    frameId = window.requestAnimationFrame(render);
+    if (animate) frameId = window.requestAnimationFrame(render);
   };
 
   const syncLoop = () => {
     if (visible && !document.hidden && frameId === null) {
-      frameId = window.requestAnimationFrame(render);
+      if (animate) frameId = window.requestAnimationFrame(render);
+      else render();
     } else if ((!visible || document.hidden) && frameId !== null) {
       window.cancelAnimationFrame(frameId);
       frameId = null;
@@ -373,7 +379,7 @@ function startSceneLoop(canvas: HTMLCanvasElement, renderFrame: () => void, disp
 async function initHeroScene() {
   const canvas = document.getElementById('hero-canvas');
   const hero = canvas?.closest<HTMLElement>('.hero');
-  if (!(canvas instanceof HTMLCanvasElement) || !hero || reducedMotion) return;
+  if (!(canvas instanceof HTMLCanvasElement) || !hero) return;
 
   let THREE: typeof import('three');
   try {
@@ -385,6 +391,7 @@ async function initHeroScene() {
 
   const renderer = createRenderer(THREE, canvas);
   if (!renderer) return;
+  let renderFrame = () => {};
   let webglAvailable = true;
   const onContextLost = (event: Event) => {
     event.preventDefault();
@@ -395,6 +402,7 @@ async function initHeroScene() {
   const onContextRestored = () => {
     webglAvailable = true;
     hero.classList.add('has-webgl');
+    if (reducedMotion) renderFrame();
   };
   canvas.addEventListener('webglcontextlost', onContextLost);
   canvas.addEventListener('webglcontextrestored', onContextRestored);
@@ -478,7 +486,7 @@ async function initHeroScene() {
     pointerX = ((event.clientX - bounds.left) / bounds.width - 0.5) * 0.32;
     pointerY = ((event.clientY - bounds.top) / bounds.height - 0.5) * 0.22;
   };
-  hero.addEventListener('pointermove', onPointerMove, { passive: true });
+  if (!reducedMotion) hero.addEventListener('pointermove', onPointerMove, { passive: true });
 
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
@@ -489,14 +497,15 @@ async function initHeroScene() {
       sceneWidth / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect)
     );
     camera.updateProjectionMatrix();
+    if (reducedMotion) renderFrame();
   };
   resize();
   window.addEventListener('resize', resize, { passive: true });
 
   const startTime = performance.now();
-  const renderFrame = () => {
+  renderFrame = () => {
     if (!webglAvailable || renderer.getContext().isContextLost()) return;
-    const elapsed = (performance.now() - startTime) / 1000;
+    const elapsed = reducedMotion ? 0 : (performance.now() - startTime) / 1000;
     torus.rotation.z = elapsed * 0.2;
     ring.rotation.z = 0.45 + elapsed * 0.14;
     ring.rotation.y = Math.sin(elapsed * 0.42) * 0.14;
@@ -520,7 +529,7 @@ async function initHeroScene() {
     canvas.removeEventListener('webglcontextrestored', onContextRestored);
     disposeScene(THREE, scene);
     renderer.dispose();
-  });
+  }, !reducedMotion);
   if (loopStarted) hero.classList.add('has-webgl');
 }
 
@@ -528,7 +537,7 @@ async function initRitualScene() {
   const section = document.querySelector<HTMLElement>('.ritual-scroll');
   const canvas = document.getElementById('ritual-canvas');
   const stage = section?.querySelector<HTMLElement>('.ritual-stage');
-  if (!(canvas instanceof HTMLCanvasElement) || !section || !stage || reducedMotion) return;
+  if (!(canvas instanceof HTMLCanvasElement) || !section || !stage) return;
   if (!('IntersectionObserver' in window)) {
     section.classList.add('is-static');
     return;
@@ -548,6 +557,7 @@ async function initRitualScene() {
     section.classList.add('is-static');
     return;
   }
+  let renderFrame = () => {};
   let webglAvailable = true;
   const onContextLost = (event: Event) => {
     event.preventDefault();
@@ -558,6 +568,7 @@ async function initRitualScene() {
   const onContextRestored = () => {
     webglAvailable = true;
     stage.classList.add('has-webgl');
+    if (reducedMotion) renderFrame();
   };
   canvas.addEventListener('webglcontextlost', onContextLost);
   canvas.addEventListener('webglcontextrestored', onContextRestored);
@@ -640,13 +651,15 @@ async function initRitualScene() {
     camera.aspect = Math.max(rect.width, 1) / Math.max(rect.height, 1);
     camera.updateProjectionMatrix();
     objectGroup.position.x = Math.min(compact ? 0.6 : 1.7, rect.width * 0.0012);
-    measureProgress();
+    if (reducedMotion) targetProgress = 0;
+    else measureProgress();
+    if (reducedMotion) renderFrame();
   };
   resize();
-  window.addEventListener('scroll', onScroll, { passive: true });
+  if (!reducedMotion) window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', resize, { passive: true });
 
-  const renderFrame = () => {
+  renderFrame = () => {
     if (!webglAvailable || renderer.getContext().isContextLost()) return;
     progress += (targetProgress - progress) * 0.075;
     if (Math.abs(targetProgress - progress) < 0.0005) progress = targetProgress;
@@ -676,7 +689,7 @@ async function initRitualScene() {
     if (measurementFrame !== null) window.cancelAnimationFrame(measurementFrame);
     disposeScene(THREE, scene);
     renderer.dispose();
-  });
+  }, !reducedMotion);
   if (loopStarted) stage.classList.add('has-webgl');
   else section.classList.add('is-static');
 }
