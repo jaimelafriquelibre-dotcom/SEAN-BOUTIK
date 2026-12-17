@@ -52,30 +52,6 @@ async function initExperienceMotion() {
     const scope = document.querySelector<HTMLElement>('#main') ?? undefined;
     const context = gsap.context(() => {
       if (document.querySelector('.hero')) {
-        const entrance = gsap.timeline({ defaults: { ease: 'power3.out' } });
-        entrance
-          .from('.hero-copy .eyebrow', { autoAlpha: 0, y: 18, duration: 0.65 })
-          .from('.hero-title-line > span', {
-            autoAlpha: 0,
-            yPercent: 115,
-            rotateX: -10,
-            stagger: 0.13,
-            duration: 0.95,
-            ease: 'power4.out'
-          }, '-=0.28')
-          .from('.hero-description', { autoAlpha: 0, y: 20, duration: 0.7 }, '-=0.46')
-          .from('.hero-actions .button', { autoAlpha: 0, y: 16, stagger: 0.1, duration: 0.55 }, '-=0.35')
-          .from('.hero-proof', { autoAlpha: 0, y: 12, duration: 0.55 }, '-=0.22')
-          .from('.hero-orbit-card', {
-            autoAlpha: 0,
-            scale: 0.72,
-            y: 25,
-            rotate: -7,
-            stagger: 0.14,
-            duration: 0.8,
-            ease: 'back.out(1.7)'
-          }, 0.52);
-
         gsap.to('.hero-copy', {
           y: -42,
           autoAlpha: 0.42,
@@ -506,17 +482,23 @@ async function initHeroScene() {
   const startTime = performance.now();
   const renderFrame = () => {
     const elapsed = (performance.now() - startTime) / 1000;
-    torus.rotation.z = elapsed * 0.09;
-    bottle.rotation.y = Math.sin(elapsed * 0.3) * 0.16;
-    satellite.position.y = 1.3 + Math.sin(elapsed * 0.8) * 0.12;
-    satellite.rotation.z = elapsed * 0.14;
-    motes.rotation.y = -elapsed * 0.035;
+    torus.rotation.z = elapsed * 0.2;
+    ring.rotation.z = 0.45 + elapsed * 0.14;
+    ring.rotation.y = Math.sin(elapsed * 0.42) * 0.14;
+    bottle.rotation.y = Math.sin(elapsed * 0.52) * 0.22;
+    bottle.position.y = -0.1 + Math.sin(elapsed * 0.72) * 0.1;
+    satellite.position.y = 1.3 + Math.sin(elapsed * 1.05) * 0.16;
+    satellite.position.x = -1.95 + Math.cos(elapsed * 0.48) * 0.13;
+    satellite.rotation.z = elapsed * 0.32;
+    motes.rotation.y = -elapsed * 0.1;
+    motes.rotation.z = Math.sin(elapsed * 0.28) * 0.08;
     group.rotation.y += (pointerX - group.rotation.y) * 0.025;
     group.rotation.x += (pointerY - group.rotation.x) * 0.025;
     renderer.render(scene, camera);
   };
 
   renderFrame();
+  hero.classList.add('has-webgl');
   startSceneLoop(canvas, renderFrame, () => {
     hero.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('resize', resize);
