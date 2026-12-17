@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { products, categoryLabels } from '../data/products';
+import { siteConfig } from '../data/site-config';
 
 const featured = products.filter((product) => product.featured);
 ---
@@ -11,50 +12,111 @@ const featured = products.filter((product) => product.featured);
   <Header />
   <main id="main">
     <section class="hero">
-      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-grain" aria-hidden="true"></div>
       <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero-content">
-        <div class="hero-copy">
-          <p class="eyebrow">Maison SEAN</p>
-          <h1 class="display-title">Prendre soin <em>avec intention.</em></h1>
-          <p class="hero-description">Une sélection premium inspirée par la beauté naturelle, les gestes quotidiens et le bien-être.</p>
+        <div class="hero-copy" data-motion="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Maison SEAN <span class="eyebrow-divider">/</span> Le rituel en mouvement</p>
+          <h1 class="display-title">
+            <span class="hero-title-line"><span>Le soin</span></span>
+            <span class="hero-title-line"><span>sans <em>gravité.</em></span></span>
+          </h1>
+          <p class="hero-description">Des gestes nets. Des textures à sentir. Une dose de plaisir en plus.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="/boutique">Découvrir la boutique</a>
-            <a class="button button-secondary" href="/a-propos">Notre univers</a>
+            <a class="button button-primary" href="/boutique">Trouver mon rituel <span aria-hidden="true">↗</span></a>
+            <a class="button button-secondary" href="/a-propos">L’esprit SEAN</a>
+          </div>
+          <div class="hero-proof" aria-label="Les essentiels SEAN">
+            <span class="hero-proof-mark" aria-hidden="true">S</span>
+            <span><strong>Beauté, bien-être & compléments</strong><small>Une sélection pensée avec intention</small></span>
           </div>
         </div>
       </div>
-      <span class="hero-note">Beauty · Wellness · Ritual</span>
+      <span class="hero-note"><span class="hero-note-dot" aria-hidden="true"></span>OBJET D’ÉTUDE <b>001</b></span>
+      <span class="hero-serial" aria-hidden="true">SÉRIE N°01 <span>—</span> BEAUTÉ EN MOUVEMENT</span>
+      <div class="hero-orbit-card hero-orbit-card--top" data-motion="orbit-card" aria-hidden="true">
+        <span>RITUEL · 01</span>
+        <strong>L’éclat<br />sans effort</strong>
+      </div>
+      <div class="hero-orbit-card hero-orbit-card--bottom" data-motion="orbit-card" aria-hidden="true">
+        <span>MATIÈRE</span>
+        <strong>Peau, lumière<br />et bonne humeur</strong>
+      </div>
+      <a class="hero-scroll-cue" href="#ritual-heading" aria-label="Découvrir le rituel immersif">
+        <span>Descendre dans l’univers</span>
+        <b aria-hidden="true">↓</b>
+      </a>
     </section>
 
-    <nav class="category-strip" id="univers" aria-label="Catégories">
-      <div class="category-grid container">
-        {Object.entries(categoryLabels).map(([key, label], index) => (
-          <a class="category-link" href={`/boutique?category=${key}`}>
-            {label.fr}
-            <small>0{index + 1}</small>
-          </a>
-        ))}
+    <div class="brand-ticker" aria-label="Rituels, beauté, bien-être et compléments">
+      <div class="ticker-track" aria-hidden="true">
+        <span>RITUELS</span><i>✳</i><span>BEAUTÉ</span><i>✳</i><span>BIEN-ÊTRE</span><i>✳</i><span>COMPLÉMENTS</span><i>✳</i><span>SEAN</span><i>✳</i>
+        <span>RITUELS</span><i>✳</i><span>BEAUTÉ</span><i>✳</i><span>BIEN-ÊTRE</span><i>✳</i><span>COMPLÉMENTS</span><i>✳</i><span>SEAN</span><i>✳</i>
       </div>
-    </nav>
+    </div>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">Sélection SEAN</p>
-            <h2 class="section-title">Les essentiels</h2>
+    <section class="ritual-scroll" aria-labelledby="ritual-heading">
+      <div class="ritual-stage">
+        <canvas class="ritual-canvas" id="ritual-canvas" aria-hidden="true"></canvas>
+        <div class="ritual-orbit-fallback" aria-hidden="true">
+          <span class="ritual-fallback-core"></span>
+          <span class="ritual-fallback-ring ritual-fallback-ring--outer"></span>
+          <span class="ritual-fallback-ring ritual-fallback-ring--inner"></span>
+        </div>
+        <div class="ritual-glow" aria-hidden="true"></div>
+        <div class="container ritual-content">
+          <div class="ritual-copy" data-motion="ritual-copy">
+            <p class="eyebrow" data-i18n="ritual_eyebrow">L’art du rituel</p>
+            <p class="ritual-index">01 <span>/</span> L’EXPÉRIENCE</p>
+            <h2 class="section-title" id="ritual-heading" data-i18n="ritual_heading">Un geste. Une sensation. Votre moment.</h2>
+            <p class="ritual-description" data-i18n="ritual_description">Au fil du mouvement, découvrez une sélection pensée pour accompagner chaque rituel avec douceur et intention.</p>
+            <a class="button button-secondary ritual-cta" href="/boutique" data-i18n="ritual_cta">Explorer les essentiels <span aria-hidden="true">↗</span></a>
           </div>
-          <a class="text-button" href="/boutique">Voir toute la boutique</a>
+        </div>
+        <span class="ritual-caption" aria-hidden="true">TOUCHER · RESPIRER · RECOMMENCER</span>
+        <span class="ritual-progress" aria-hidden="true"><i></i></span>
+      </div>
+    </section>
+
+    <section class="category-section" id="univers" aria-labelledby="category-title">
+      <div class="container">
+        <div class="category-heading" data-motion="section-heading">
+          <div><p class="eyebrow">L’index des envies</p><h2 class="section-title" id="category-title">Par où <em>commence</em> votre rituel&nbsp;?</h2></div>
+          <span class="category-aside">CHOISISSEZ VOTRE<br />PROPRE ORBITE <b>↘</b></span>
+        </div>
+      </div>
+      <nav class="category-strip" aria-label="Catégories de la boutique">
+        <div class="category-grid container">
+          {Object.entries(categoryLabels).map(([key, label], index) => (
+            <a class="category-link" href={`/boutique?category=${key}`} data-motion="category">
+              <span class="category-index">0{index + 1}</span>
+              <strong>{label.fr}</strong>
+              <span class="category-arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </div>
+      </nav>
+    </section>
+
+    <section class="section essentials-section">
+      <div class="container">
+        <div class="section-heading" data-motion="section-heading">
+          <div>
+            <p class="eyebrow">L’édition du moment <span class="eyebrow-divider">/</span> 01—03</p>
+            <h2 class="section-title">Les essentiels <em>SEAN.</em></h2>
+          </div>
+          <a class="text-button" href="/boutique">Tout le vestiaire beauté <span aria-hidden="true">↗</span></a>
         </div>
         <div class="product-grid">
-          {featured.map((product) => (
-            <article class="product-card">
+          {featured.map((product, index) => (
+            <article class:list={['product-card', index === 0 && 'product-card--lead']} data-motion="product">
               <a href={`/boutique/${product.slug}`} aria-label={`Voir ${product.name.fr}`}>
                 <div class="product-image-wrap">
                   <img src={product.image} alt={product.name.fr} loading="lazy" width="900" height="1125" />
-                  {product.available && <span class="product-badge">Sélection</span>}
-                  {!product.available && <span class="product-badge">Indisponible</span>}
+                  <span class="product-index">0{index + 1}</span>
+                  {product.available && <span class="product-badge">Le favori</span>}
+                  {!product.available && <span class="product-badge">Bientôt</span>}
+                  <span class="product-quick-view" aria-hidden="true">↗</span>
                 </div>
               </a>
               <div class="product-info">
@@ -72,13 +134,14 @@ const featured = products.filter((product) => product.featured);
       </div>
     </section>
 
-    <section class="manifesto">
+    <section class="manifesto" aria-labelledby="manifesto-title">
       <div class="manifesto-grid">
-        <div class="manifesto-image" role="img" aria-label="Rituel de soin premium"></div>
-        <div class="manifesto-copy">
-          <p class="eyebrow">Notre manifeste</p>
-          <h2 class="section-title">Le soin commence par l’attention.</h2>
-          <p>SEAN imagine une expérience sincère autour de la beauté et du bien-être : des gestes précis, des informations claires et une sélection choisie avec exigence.</p>
+        <div class="manifesto-image" role="img" aria-label="Texture et matières d’un rituel de soin"></div>
+        <div class="manifesto-copy" data-motion="manifesto">
+          <p class="eyebrow">Notre manifeste <span class="eyebrow-divider">/</span> 02</p>
+          <h2 class="section-title" id="manifesto-title">Le sérieux du soin.<br /><em>Le sourire en plus.</em></h2>
+          <p>SEAN imagine la beauté comme un terrain de jeu exigeant : de bons gestes, des informations lisibles et des produits choisis pour le plaisir de les utiliser.</p>
+          <div class="manifesto-signature"><span aria-hidden="true">✳</span> L’attention, sans se prendre trop au sérieux.</div>
           <div class="values">
             <div class="value"><strong>Précision</strong><span>Des informations claires</span></div>
             <div class="value"><strong>Intention</strong><span>Des choix maîtrisés</span></div>
@@ -88,29 +151,43 @@ const featured = products.filter((product) => product.featured);
       </div>
     </section>
 
-    <section class="section">
+    <section class="section assurance-section">
       <div class="container">
-        <div class="section-heading">
+        <div class="section-heading" data-motion="section-heading">
           <div>
-            <p class="eyebrow">Une expérience pensée pour vous</p>
-            <h2 class="section-title">Simple, directe, personnelle.</h2>
+            <p class="eyebrow">Les détails qui changent tout</p>
+            <h2 class="section-title">Du beau, mais <em>bien pensé.</em></h2>
           </div>
         </div>
         <div class="assurance-grid">
-          <article class="assurance">
-            <span class="assurance-number">01</span>
-            <div><h3>Sélection maîtrisée</h3><p>Des fiches détaillées avec les informations disponibles.</p></div>
+          <article class="assurance" data-motion="assurance">
+            <span class="assurance-number">01</span><span class="assurance-icon" aria-hidden="true">✳</span>
+            <div><h3>Choix avec intention</h3><p>Des essentiels sélectionnés pour leur place dans votre rituel.</p></div>
           </article>
-          <article class="assurance">
-            <span class="assurance-number">02</span>
-            <div><h3>Panier clair</h3><p>Vos choix, les quantités et les montants restent visibles.</p></div>
+          <article class="assurance" data-motion="assurance">
+            <span class="assurance-number">02</span><span class="assurance-icon" aria-hidden="true">↗</span>
+            <div><h3>Tout est lisible</h3><p>Prix, formats et informations restent à portée de regard.</p></div>
           </article>
-          <article class="assurance">
-            <span class="assurance-number">03</span>
-            <div><h3>Échange humain</h3><p>Votre demande est confirmée directement avec SEAN.</p></div>
+          <article class="assurance" data-motion="assurance">
+            <span class="assurance-number">03</span><span class="assurance-icon" aria-hidden="true">♡</span>
+            <div><h3>Une vraie conversation</h3><p>Une question ? On poursuit l’échange directement avec SEAN.</p></div>
           </article>
         </div>
       </div>
+    </section>
+
+    <section class="final-invitation">
+      <div class="final-invitation-orbit" aria-hidden="true"></div>
+      <div class="container final-invitation-content" data-motion="final-cta">
+        <p class="eyebrow">On commence par quoi&nbsp;?</p>
+        <h2 class="section-title">Votre rituel.<br /><em>Vos règles.</em></h2>
+        <p>Parcourez la sélection, ou écrivez-nous pour trouver votre prochain essentiel.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="/boutique">Explorer la boutique <span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href={`https://wa.me/${siteConfig.whatsappNumber}`} target="_blank" rel="noopener noreferrer">Discuter sur WhatsApp</a>
+        </div>
+      </div>
+      <span class="final-invitation-note" aria-hidden="true">À VOUS DE JOUER <b>✳</b></span>
     </section>
   </main>
   <Footer />

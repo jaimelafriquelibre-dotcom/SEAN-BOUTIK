@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#2c40a7" opacity=".22"/>
+    </pattern>
+    <pattern id="fine-dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#fbf4e5" opacity=".42"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="1000" fill="#fbf4e5"/>
+  <path d="M0 0h800v1000H0z" fill="url(#dots)"/>
+  <circle cx="572" cy="270" r="224" fill="#f237a1"/>
+  <circle cx="572" cy="270" r="224" fill="url(#fine-dots)"/>
+  <path d="M107 805c126-115 306-166 550-143v338H107z" fill="#2c40a7"/>
+  <path d="M142 803c120-78 284-107 485-84v281H142z" fill="url(#fine-dots)" opacity=".8"/>
+  <path d="M296 215c-42-78 42-99 4-162M408 209c-38-68 39-93 3-145" fill="none" stroke="#171d4b" stroke-linecap="round" stroke-width="12"/>
+  <path d="M250 335h276l-28 347c-6 69-53 121-110 121h-2c-57 0-104-52-110-121z" fill="#fffaf0" stroke="#171d4b" stroke-linejoin="round" stroke-width="18"/>
+  <path d="M523 402c153-8 168 182 24 204" fill="none" stroke="#f237a1" stroke-linecap="round" stroke-width="36"/>
+  <path d="M523 402c153-8 168 182 24 204" fill="none" stroke="#171d4b" stroke-linecap="round" stroke-width="8"/>
+  <path d="M270 391h236l-8 96c-55 44-168 44-220 0z" fill="#f237a1"/>
+  <path d="M270 391h236l-8 96c-55 44-168 44-220 0z" fill="url(#fine-dots)"/>
+  <path d="M183 708c87 17 194 20 307 3" fill="none" stroke="#171d4b" stroke-linecap="round" stroke-width="7"/>
+  <path d="M195 755c64 68 127-77 176-21s79 52 142-11" fill="none" stroke="#e4f36a" stroke-linecap="round" stroke-width="15"/>
+  <path d="M163 600c-48-66-34-136 28-183 4 77 17 129-28 183Zm52-68c-10-88 38-141 114-153-33 70-52 122-114 153Zm-44 152c-66-31-85-89-59-151 34 62 63 101 59 151Z" fill="#2c40a7"/>
+  <path d="M163 600c-48-66-34-136 28-183 4 77 17 129-28 183Zm52-68c-10-88 38-141 114-153-33 70-52 122-114 153Zm-44 152c-66-31-85-89-59-151 34 62 63 101 59 151Z" fill="url(#fine-dots)"/>
+  <path d="M80 80h178v76H80z" fill="#171d4b"/>
+  <text x="101" y="130" fill="#fbf4e5" font-family="monospace" font-size="24" letter-spacing="3">SEAN / 06</text>
+</svg>

@@ -9,7 +9,7 @@
 - Vérifier que le navigateur ouvre WhatsApp sans prétendre envoyer le message.
 - Conversion XOF/USD/EUR et arrondis.
 - Changement FR/EN sur toutes les pages.
-- Mode clair/sombre et préférence système.
+- Thème sombre unique, y compris si le système préfère le mode clair.
 - Réseaux sociaux et liens externes.
 
 ## Tests UX / accessibilité

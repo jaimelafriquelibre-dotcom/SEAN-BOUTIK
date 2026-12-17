@@ -28,6 +28,6 @@ Ce kit transforme la demande en spécifications exploitables par un outil de vib
 Ne pas inventer ces informations. Utiliser des valeurs de démonstration clairement marquées « exemple » jusqu'à réception des données réelles.
 
 ## Périmètre V1
-Inclus : accueil, catalogue, recherche/filtres, fiche produit, panier, WhatsApp, langues, devises, thème clair/sombre, pages marque/contact/FAQ/mentions, SEO, accessibilité, analytics respectueux du consentement si nécessaire.
+Inclus : accueil, catalogue, recherche/filtres, fiche produit, panier, WhatsApp, langues, devises, thème sombre unique, pages marque/contact/FAQ/mentions, SEO, accessibilité, analytics respectueux du consentement si nécessaire.
 
 Hors périmètre V1 : comptes clients, paiement en ligne, gestion de stock temps réel, back-office, CRM, livraison automatisée, synchronisation ERP, authentification administrateur. Ces fonctions exigeraient un backend ou un service tiers sécurisé.

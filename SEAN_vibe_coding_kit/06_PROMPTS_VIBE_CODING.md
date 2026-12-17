@@ -3,7 +3,7 @@
 ## Prompt maître — construire le projet
 Tu es un développeur senior front-end, architecte logiciel, designer UX/UI et spécialiste accessibilité/performance. Construis SEAN, une boutique vitrine premium de compléments alimentaires et cosmétiques.
 
-Respecte intégralement les documents du dossier : PRD, design system, architecture, sécurité et configuration. Le site est bilingue français/anglais, affiche les prix en XOF/USD/EUR, possède un thème clair/sombre, un catalogue, fiches produits, panier local et redirection WhatsApp avec récapitulatif prérempli.
+Respecte intégralement les documents du dossier : PRD, design system, architecture, sécurité et configuration. Le site est bilingue français/anglais, affiche les prix en XOF/USD/EUR, utilise un thème sombre unique, un catalogue, des fiches produits, un panier local et une redirection WhatsApp avec récapitulatif prérempli.
 
 Contraintes :
 1. Le site doit fonctionner sans backend ni paiement intégré.

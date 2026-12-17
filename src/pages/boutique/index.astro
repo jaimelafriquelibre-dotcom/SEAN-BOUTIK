@@ -78,7 +78,7 @@ import { products, categoryLabels } from '../../data/products';
       cards.forEach((card) => {
         const matchesQuery = (card.dataset.name ?? '').toLowerCase().includes(query);
         const matchesCategory = category === 'all' || card.dataset.category === category;
-        card.style.display = matchesQuery && matchesCategory ? '' : 'none';
+        card.classList.toggle('is-filtered-out', !matchesQuery || !matchesCategory);
       });
       const sort = sortSelect?.value ?? 'featured';
       cards.sort((a, b) => {

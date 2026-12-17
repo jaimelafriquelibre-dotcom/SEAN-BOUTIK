@@ -171,8 +171,8 @@ export const products: Product[] = [
       fr: 'Une référence d’exemple pour les produits de bien-être.',
       en: 'An example reference for wellness products.'
     },
-    image: 'https://images.unsplash.com/photo-1594631661960-347623272c6a?auto=format&fit=crop&w=900&q=85',
-    gallery: ['https://images.unsplash.com/photo-1594631661960-347623272c6a?auto=format&fit=crop&w=1200&q=85'],
+    image: '/images/infusion-calme.svg',
+    gallery: ['/images/infusion-calme.svg'],
     basePriceXof: 9500,
     available: true,
     featured: false,

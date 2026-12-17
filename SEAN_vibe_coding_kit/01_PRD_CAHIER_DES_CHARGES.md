@@ -29,7 +29,7 @@ Créer une vitrine e-commerce haut de gamme qui présente les produits SEAN et t
 - Suppression d'une ligne et vidage du panier.
 - Total recalculé à partir des prix XOF de référence.
 - Sélecteur de langue FR/EN et devise XOF/USD/EUR.
-- Thème clair/sombre avec préférence système et choix mémorisé.
+- Thème sombre unique, indépendant de la préférence système.
 - Boutons WhatsApp visibles dans l'en-tête, les fiches produit, le panier et le pied de page.
 - Liens sociaux configurables et ouverts dans un nouvel onglet avec rel noopener noreferrer.
 - États vides, chargement, erreur d'image et produit indisponible.
