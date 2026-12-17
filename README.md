@@ -8,7 +8,7 @@ Les données actuelles sont des démonstrations fictives. Elles ne doivent pas �
 
 ## Direction visuelle
 
-SEAN adopte une direction d’atelier-orbite : typographie éditoriale, bordeaux profond, ivoire et or jaune, détails ludiques et surfaces flottantes. La page d’accueil met en scène un flacon Three.js interactif, cadré pour rester intégralement visible selon la taille de l’écran. Une entrée CSS et une scène orbitale de repli maintiennent l’animation si GSAP ou WebGL ne sont pas disponibles; GSAP et ScrollTrigger gèrent les reveals et le mouvement au défilement. L’application utilise un thème sombre unique.
+SEAN adopte une direction d’atelier-orbite : typographie éditoriale, bordeaux profond, ivoire et or jaune, détails ludiques et surfaces flottantes. La page d’accueil met en scène un flacon Three.js interactif, cadré pour rester intégralement visible selon la taille de l’écran. La scène 3D liée au défilement fonctionne aussi sur smartphone avec un rendu allégé; des animations CSS prennent le relais si WebGL ou GSAP ne sont pas disponibles. Les animations respectent la préférence système de réduction du mouvement. L’application utilise un thème sombre unique.
 
 ## Installation
 

@@ -317,10 +317,10 @@ function disposeScene(THREE: typeof import('three'), scene: import('three').Scen
   materials.forEach((material) => material.dispose());
 }
 
-function startSceneLoop(canvas: HTMLCanvasElement, renderFrame: () => void, dispose: () => void) {
+function startSceneLoop(canvas: HTMLCanvasElement, renderFrame: () => void, dispose: () => void): boolean {
   if (!('IntersectionObserver' in window)) {
     dispose();
-    return;
+    return false;
   }
 
   let visible = false;
@@ -367,6 +367,7 @@ function startSceneLoop(canvas: HTMLCanvasElement, renderFrame: () => void, disp
   document.addEventListener('visibilitychange', syncLoop);
   window.addEventListener('pageshow', syncLoop);
   window.addEventListener('pagehide', onPageHide);
+  return true;
 }
 
 async function initHeroScene() {
@@ -498,20 +499,20 @@ async function initHeroScene() {
   };
 
   renderFrame();
-  hero.classList.add('has-webgl');
-  startSceneLoop(canvas, renderFrame, () => {
+  const loopStarted = startSceneLoop(canvas, renderFrame, () => {
     hero.removeEventListener('pointermove', onPointerMove);
     window.removeEventListener('resize', resize);
     disposeScene(THREE, scene);
     renderer.dispose();
   });
+  if (loopStarted) hero.classList.add('has-webgl');
 }
 
 async function initRitualScene() {
   const section = document.querySelector<HTMLElement>('.ritual-scroll');
   const canvas = document.getElementById('ritual-canvas');
   const stage = section?.querySelector<HTMLElement>('.ritual-stage');
-  if (!(canvas instanceof HTMLCanvasElement) || !section || !stage || reducedMotion || window.matchMedia('(max-width: 720px)').matches) return;
+  if (!(canvas instanceof HTMLCanvasElement) || !section || !stage || reducedMotion) return;
   if (!('IntersectionObserver' in window)) {
     section.classList.add('is-static');
     return;
@@ -531,14 +532,15 @@ async function initRitualScene() {
     section.classList.add('is-static');
     return;
   }
-  stage.classList.add('has-webgl');
+  const compact = window.matchMedia('(max-width: 720px)').matches;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-  camera.position.set(0, 0, 7.4);
+  const camera = new THREE.PerspectiveCamera(compact ? 45 : 38, 1, 0.1, 100);
+  camera.position.set(0, 0, compact ? 8.6 : 7.4);
 
   const objectGroup = new THREE.Group();
-  objectGroup.position.x = Math.min(1.7, stage.clientWidth * 0.0012);
+  const sceneScale = compact ? 0.84 : 1;
+  objectGroup.position.x = Math.min(compact ? 0.6 : 1.7, stage.clientWidth * 0.0012);
   scene.add(objectGroup);
 
   const goldMaterial = new THREE.MeshStandardMaterial({
@@ -559,19 +561,20 @@ async function initRitualScene() {
   bottle.scale.setScalar(1.08);
   objectGroup.add(bottle);
 
-  const outerRing = new THREE.Mesh(new THREE.TorusGeometry(1.82, 0.045, 12, 96), goldMaterial);
+  const outerRing = new THREE.Mesh(new THREE.TorusGeometry(1.82, 0.045, compact ? 8 : 12, compact ? 64 : 96), goldMaterial);
   outerRing.rotation.set(1.12, 0.18, 0.2);
   objectGroup.add(outerRing);
-  const innerRing = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.025, 8, 80), goldMaterial);
+  const innerRing = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.025, 6, compact ? 48 : 80), goldMaterial);
   innerRing.rotation.set(0.55, 1.05, 0.72);
   objectGroup.add(innerRing);
 
   const particleGeometry = new THREE.SphereGeometry(0.035, 8, 8);
   const particleMaterial = new THREE.MeshBasicMaterial({ color: 0xf5d875 });
-  const particles = new THREE.InstancedMesh(particleGeometry, particleMaterial, 48);
+  const particleCount = compact ? 28 : 48;
+  const particles = new THREE.InstancedMesh(particleGeometry, particleMaterial, particleCount);
   const dummy = new THREE.Object3D();
-  for (let index = 0; index < 48; index += 1) {
-    const angle = (index / 48) * Math.PI * 2;
+  for (let index = 0; index < particleCount; index += 1) {
+    const angle = (index / particleCount) * Math.PI * 2;
     const radius = 2.12 + (index % 4) * 0.11;
     dummy.position.set(Math.cos(angle) * radius, Math.sin(index * 2.17) * 1.05, Math.sin(angle) * radius * 0.36);
     dummy.updateMatrix();
@@ -607,7 +610,7 @@ async function initRitualScene() {
     renderer.setSize(Math.max(rect.width, 1), Math.max(rect.height, 1), false);
     camera.aspect = Math.max(rect.width, 1) / Math.max(rect.height, 1);
     camera.updateProjectionMatrix();
-    objectGroup.position.x = Math.min(1.7, rect.width * 0.0012);
+    objectGroup.position.x = Math.min(compact ? 0.6 : 1.7, rect.width * 0.0012);
     measureProgress();
   };
   resize();
@@ -622,26 +625,28 @@ async function initRitualScene() {
     objectGroup.rotation.y = progress * Math.PI * 1.35 + elapsed * 0.055;
     objectGroup.rotation.x = progress * Math.PI * 0.3 + Math.sin(elapsed * 0.18) * 0.08;
     objectGroup.rotation.z = Math.sin(progress * Math.PI) * 0.16;
-    objectGroup.scale.setScalar(1 + Math.sin(progress * Math.PI) * 0.075);
+    objectGroup.scale.setScalar(sceneScale * (1 + Math.sin(progress * Math.PI) * 0.075));
     objectGroup.position.y = Math.sin(progress * Math.PI * 2) * 0.13;
     bottle.rotation.y = -progress * Math.PI * 0.7 + Math.sin(elapsed * 0.3) * 0.12;
     bottle.rotation.x = Math.sin(progress * Math.PI * 2) * 0.06;
     innerRing.rotation.y = progress * Math.PI * 0.6 + elapsed * 0.08;
     outerRing.rotation.z = progress * Math.PI * 0.8;
     camera.position.x = (progress - 0.5) * 0.42;
-    camera.position.z = 7.4 - Math.sin(progress * Math.PI) * 0.48;
+    camera.position.z = (compact ? 8.6 : 7.4) - Math.sin(progress * Math.PI) * (compact ? 0.26 : 0.48);
     camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
   };
 
   renderFrame();
-  startSceneLoop(canvas, renderFrame, () => {
+  const loopStarted = startSceneLoop(canvas, renderFrame, () => {
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('resize', resize);
     if (measurementFrame !== null) window.cancelAnimationFrame(measurementFrame);
     disposeScene(THREE, scene);
     renderer.dispose();
   });
+  if (loopStarted) stage.classList.add('has-webgl');
+  else section.classList.add('is-static');
 }
 
 initMagneticInteractions();

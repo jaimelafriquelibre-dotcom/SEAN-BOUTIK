@@ -669,6 +669,9 @@ h1, h2, h3, p { margin-top: 0; }
 @keyframes heroBottleFloat { 0%, 100% { transform: translateY(0) rotate(8deg); } 50% { transform: translateY(-13px) rotate(10deg); } }
 @keyframes heroOrbitTurn { to { transform: rotateX(67deg) rotateZ(336deg); } }
 @keyframes heroOrbitTurnReverse { to { transform: rotateX(72deg) rotateZ(-314deg); } }
+@keyframes ritualCorePulse { 0%, 100% { transform: scale(.92); } 50% { transform: scale(1.06); } }
+@keyframes ritualOuterOrbit { to { transform: rotateX(68deg) rotateY(-17deg) rotateZ(360deg); } }
+@keyframes ritualInnerOrbit { to { transform: rotateX(62deg) rotateY(34deg) rotateZ(-360deg); } }
 @keyframes pageEnter { from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(14px); } to { opacity: 1; clip-path: inset(0); transform: translateY(0); } }
 @keyframes pageLeave { to { opacity: .6; filter: blur(4px); transform: scale(.99); } }
 
@@ -686,6 +689,9 @@ h1, h2, h3, p { margin-top: 0; }
   .hero-fallback-orbit--outer { animation: heroOrbitTurn 12s linear infinite; }
   .hero-fallback-orbit--inner { animation: heroOrbitTurnReverse 9s linear infinite; }
   .hero-fallback-bottle { animation: heroBottleFloat 4s ease-in-out infinite; }
+  .ritual-fallback-core { animation: ritualCorePulse 3.8s ease-in-out infinite; }
+  .ritual-fallback-ring--outer { animation: ritualOuterOrbit 16s linear infinite; }
+  .ritual-fallback-ring--inner { animation: ritualInnerOrbit 12s linear infinite; }
   .button-primary { box-shadow: 0 8px 20px rgba(38,10,24,.13); }
   .product-card:hover { border-color: color-mix(in srgb, var(--gold) 70%, var(--line)); box-shadow: 0 26px 48px rgba(38,10,24,.14); }
 }
@@ -742,11 +748,18 @@ h1, h2, h3, p { margin-top: 0; }
   .brand-ticker { padding-block: 14px; }
   .ticker-track { gap: 18px; }
   .ticker-track span { font-size: 8px; }
-  .ritual-scroll { height: auto; }
-  .ritual-stage { position: relative; top: auto; height: auto; min-height: 690px; }
+  .ritual-scroll { height: max(155vh, 960px); height: max(155svh, 960px); }
+  .ritual-scroll.is-static { height: auto; }
+  .ritual-stage {
+    position: sticky; top: var(--header-height);
+    height: calc(100vh - var(--header-height)); height: calc(100svh - var(--header-height));
+    min-height: 610px;
+  }
+  .ritual-scroll.is-static .ritual-stage { position: relative; top: auto; height: auto; min-height: 690px; }
   .ritual-stage::before { background: linear-gradient(180deg, rgba(38,10,24,.08), rgba(38,10,24,.9) 54%, var(--wine-deep)); }
   .ritual-stage::after { top: 34%; right: -19%; width: 94vw; }
-  .ritual-content { min-height: 690px; align-items: flex-end; padding-bottom: 54px; }
+  .ritual-content { min-height: 100%; align-items: flex-end; padding-bottom: 54px; }
+  .ritual-scroll.is-static .ritual-content { min-height: 690px; }
   .ritual-copy { max-width: 100%; padding: 52px 0 8px; }
   .ritual-copy .section-title { max-width: 13ch; }
   .ritual-description { max-width: 38ch; font-size: 14px; }
@@ -754,7 +767,7 @@ h1, h2, h3, p { margin-top: 0; }
   .ritual-orbit-fallback { top: 34%; right: -17%; width: 95vw; }
   .ritual-glow { top: 34%; right: -24%; width: 104vw; }
   .ritual-caption { top: 23%; right: 12px; font-size: 7px; }
-  .ritual-progress { display: none; }
+  .ritual-progress { height: 2px; }
   .category-section { padding-top: 76px; }
   .category-heading, .section-heading { align-items: flex-start; flex-direction: column; gap: 14px; margin-bottom: 25px; }
   .category-heading .section-title, .section-heading .section-title { font-size: clamp(42px, 11vw, 60px); }
@@ -826,7 +839,8 @@ h1, h2, h3, p { margin-top: 0; }
     scroll-behavior: auto !important; animation-duration: .01ms !important;
     animation-iteration-count: 1 !important; transition-duration: .01ms !important;
   }
-  .hero-fallback-orbit, .hero-fallback-bottle, .category-link, .product-card, .assurance,
+  .hero-fallback-orbit, .hero-fallback-bottle, .ritual-fallback-core, .ritual-fallback-ring,
+  .category-link, .product-card, .assurance,
   .contact-card, .ritual-orbit-fallback, .intro-orbit, .ticker-track,
   ::view-transition-old(root), ::view-transition-new(root) {
     animation: none !important; transform: none !important; translate: none !important;
