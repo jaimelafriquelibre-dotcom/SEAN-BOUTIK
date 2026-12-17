@@ -1,0 +1,25 @@
+{
+  "name": "sean-boutique",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.5.2",
+    "three": "^0.187.0",
+    "typescript": "^5.9.2",
+    "vanilla-tilt": "^1.8.1"
+  },
+  "overrides": {
+    "css-what": "^8.1.0",
+    "svgo": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0"
+  }
+}

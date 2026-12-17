@@ -1,0 +1,35 @@
+---
+import { siteConfig } from '../data/site-config';
+---
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <a class="brand brand-footer" href="/" aria-label="SEAN — accueil">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">{siteConfig.brandName}</span>
+      </a>
+      <p data-i18n="footer_intro">Une maison de beauté, de bien-être et de compléments imaginée avec exigence.</p>
+    </div>
+    <div>
+      <h2 data-i18n="explore">Explorer</h2>
+      <a href="/boutique" data-i18n="shop">Boutique</a>
+      <a href="/a-propos" data-i18n="about">À propos</a>
+      <a href="/faq" data-i18n="faq">FAQ</a>
+      <a href="/contact" data-i18n="contact">Contact</a>
+    </div>
+    <div>
+      <h2 data-i18n="follow">Suivre SEAN</h2>
+      {siteConfig.socialLinks.facebook && <a href={siteConfig.socialLinks.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>}
+      {siteConfig.socialLinks.tiktok && <a href={siteConfig.socialLinks.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>}
+      {siteConfig.socialLinks.youtube && <a href={siteConfig.socialLinks.youtube} target="_blank" rel="noopener noreferrer">YouTube</a>}
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 SEAN — Démonstration</p>
+    <div>
+      <a href="/mentions-legales" data-i18n="legal">Mentions légales</a>
+      <a href="/confidentialite" data-i18n="privacy">Confidentialité</a>
+    </div>
+  </div>
+</footer>

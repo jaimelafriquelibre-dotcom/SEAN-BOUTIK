@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Questions fréquentes — SEAN">
+  <Header />
+  <main id="main">
+    <section class="page-hero">
+      <div class="container"><p class="eyebrow">Informations utiles</p><h1 class="section-title">Questions fréquentes</h1></div>
+    </section>
+    <section class="content-page">
+      <details class="faq-item" open>
+        <summary>Comment passer commande ?</summary>
+        <p>Ajoutez les produits à votre panier puis ouvrez WhatsApp depuis le récapitulatif. Vérifiez le message, ajoutez vos informations utiles et envoyez-le vous-même à SEAN. L’envoi reste sous votre contrôle.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Le paiement est-il effectué sur le site ?</summary>
+        <p>Non. Cette boutique ne collecte aucun paiement. Les disponibilités, frais de livraison et modalités sont confirmés directement avec l’équipe SEAN.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Les prix sont-ils garantis ?</summary>
+        <p>Les prix XOF sont les prix de référence. Les montants USD et EUR sont des conversions indicatives et pourront être ajustés selon les informations fournies au lancement.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Les produits affichés sont-ils disponibles ?</summary>
+        <p>La version actuelle contient uniquement des données de démonstration. Les produits, stocks, descriptions et informations officielles doivent être remplacés avant mise en production.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Où demander les informations de livraison ?</summary>
+        <p>L’équipe SEAN pourra confirmer les zones desservies, délais et frais lors de l’échange WhatsApp.</p>
+      </details>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

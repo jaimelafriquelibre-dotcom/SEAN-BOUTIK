@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { products, categoryLabels } from '../data/products';
+
+const featured = products.filter((product) => product.featured);
+---
+
+<BaseLayout title="SEAN — Beauté, bien-être et compléments">
+  <Header />
+  <main id="main">
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true"></div>
+      <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-content">
+        <div class="hero-copy">
+          <p class="eyebrow">Maison SEAN</p>
+          <h1 class="display-title">Prendre soin <em>avec intention.</em></h1>
+          <p class="hero-description">Une sélection premium inspirée par la beauté naturelle, les gestes quotidiens et le bien-être.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="/boutique">Découvrir la boutique</a>
+            <a class="button button-secondary" href="/a-propos">Notre univers</a>
+          </div>
+        </div>
+      </div>
+      <span class="hero-note">Beauty · Wellness · Ritual</span>
+    </section>
+
+    <nav class="category-strip" id="univers" aria-label="Catégories">
+      <div class="category-grid container">
+        {Object.entries(categoryLabels).map(([key, label], index) => (
+          <a class="category-link" href={`/boutique?category=${key}`}>
+            {label.fr}
+            <small>0{index + 1}</small>
+          </a>
+        ))}
+      </div>
+    </nav>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Sélection SEAN</p>
+            <h2 class="section-title">Les essentiels</h2>
+          </div>
+          <a class="text-button" href="/boutique">Voir toute la boutique</a>
+        </div>
+        <div class="product-grid">
+          {featured.map((product) => (
+            <article class="product-card">
+              <a href={`/boutique/${product.slug}`} aria-label={`Voir ${product.name.fr}`}>
+                <div class="product-image-wrap">
+                  <img src={product.image} alt={product.name.fr} loading="lazy" width="900" height="1125" />
+                  {product.available && <span class="product-badge">Sélection</span>}
+                  {!product.available && <span class="product-badge">Indisponible</span>}
+                </div>
+              </a>
+              <div class="product-info">
+                <span class="product-category">{categoryLabels[product.category].fr}</span>
+                <h3 data-name-fr={product.name.fr} data-name-en={product.name.en}>{product.name.fr}</h3>
+                <p data-desc-fr={product.shortDescription.fr} data-desc-en={product.shortDescription.en}>{product.shortDescription.fr}</p>
+                <div class="product-bottom">
+                  <span class="product-price" data-price-xof={product.basePriceXof}>{product.basePriceXof.toLocaleString('fr-FR')} FCFA</span>
+                  <a class="product-link" href={`/boutique/${product.slug}`}>Voir le produit</a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto">
+      <div class="manifesto-grid">
+        <div class="manifesto-image" role="img" aria-label="Rituel de soin premium"></div>
+        <div class="manifesto-copy">
+          <p class="eyebrow">Notre manifeste</p>
+          <h2 class="section-title">Le soin commence par l’attention.</h2>
+          <p>SEAN imagine une expérience sincère autour de la beauté et du bien-être : des gestes précis, des informations claires et une sélection choisie avec exigence.</p>
+          <div class="values">
+            <div class="value"><strong>Précision</strong><span>Des informations claires</span></div>
+            <div class="value"><strong>Intention</strong><span>Des choix maîtrisés</span></div>
+            <div class="value"><strong>Confiance</strong><span>Une relation transparente</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Une expérience pensée pour vous</p>
+            <h2 class="section-title">Simple, directe, personnelle.</h2>
+          </div>
+        </div>
+        <div class="assurance-grid">
+          <article class="assurance">
+            <span class="assurance-number">01</span>
+            <div><h3>Sélection maîtrisée</h3><p>Des fiches détaillées avec les informations disponibles.</p></div>
+          </article>
+          <article class="assurance">
+            <span class="assurance-number">02</span>
+            <div><h3>Panier clair</h3><p>Vos choix, les quantités et les montants restent visibles.</p></div>
+          </article>
+          <article class="assurance">
+            <span class="assurance-number">03</span>
+            <div><h3>Échange humain</h3><p>Votre demande est confirmée directement avec SEAN.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

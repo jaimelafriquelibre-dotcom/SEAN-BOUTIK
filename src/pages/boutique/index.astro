@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { products, categoryLabels } from '../../data/products';
+---
+
+<BaseLayout title="Boutique — SEAN">
+  <Header />
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">La sélection</p>
+        <h1 class="section-title">Boutique</h1>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="shop-toolbar">
+        <input class="search-input" id="product-search" type="search" placeholder="Rechercher un produit" aria-label="Rechercher un produit" />
+        <select class="filter-select" id="category-select" aria-label="Filtrer par catégorie">
+          <option value="all">Toutes les catégories</option>
+          {Object.entries(categoryLabels).map(([key, label]) => <option value={key}>{label.fr}</option>)}
+        </select>
+        <select class="filter-select" id="sort-select" aria-label="Trier les produits">
+          <option value="featured">Sélection</option>
+          <option value="name">Nom</option>
+          <option value="price">Prix</option>
+        </select>
+      </div>
+
+      <div class="shop-layout">
+        <aside class="filters" aria-label="Catégories">
+          <h2>Catégories</h2>
+          <button class="filter-button active" type="button" data-category="all">Tous les produits</button>
+          {Object.entries(categoryLabels).map(([key, label]) => (
+            <button class="filter-button" type="button" data-category={key}>{label.fr}</button>
+          ))}
+        </aside>
+
+        <div class="product-grid" id="product-grid">
+          {products.map((product) => (
+            <article class="product-card" data-product-card data-category={product.category} data-name={`${product.name.fr} ${product.name.en}`} data-price={product.basePriceXof} data-featured={product.featured ? '1' : '0'}>
+              <a href={`/boutique/${product.slug}`} aria-label={`Voir ${product.name.fr}`}>
+                <div class="product-image-wrap">
+                  <img src={product.image} alt={product.name.fr} loading="lazy" width="900" height="1125" />
+                  {product.available ? <span class="product-badge">Sélection</span> : <span class="product-badge">Indisponible</span>}
+                </div>
+              </a>
+              <div class="product-info">
+                <span class="product-category">{categoryLabels[product.category].fr}</span>
+                <h3 data-name-fr={product.name.fr} data-name-en={product.name.en}>{product.name.fr}</h3>
+                <p data-desc-fr={product.shortDescription.fr} data-desc-en={product.shortDescription.en}>{product.shortDescription.fr}</p>
+                <div class="product-bottom">
+                  <span class="product-price" data-price-xof={product.basePriceXof}>{product.basePriceXof.toLocaleString('fr-FR')} FCFA</span>
+                  <a class="product-link" href={`/boutique/${product.slug}`}>Voir le produit</a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+
+  <script>
+    const grid = document.getElementById('product-grid');
+    const search = document.getElementById('product-search') as HTMLInputElement | null;
+    const categorySelect = document.getElementById('category-select') as HTMLSelectElement | null;
+    const sortSelect = document.getElementById('sort-select') as HTMLSelectElement | null;
+
+    function applyFilters() {
+      if (!grid) return;
+      const cards = [...grid.querySelectorAll<HTMLElement>('[data-product-card]')];
+      const query = (search?.value ?? '').trim().toLowerCase();
+      const category = categorySelect?.value ?? 'all';
+      cards.forEach((card) => {
+        const matchesQuery = (card.dataset.name ?? '').toLowerCase().includes(query);
+        const matchesCategory = category === 'all' || card.dataset.category === category;
+        card.style.display = matchesQuery && matchesCategory ? '' : 'none';
+      });
+      const sort = sortSelect?.value ?? 'featured';
+      cards.sort((a, b) => {
+        if (sort === 'name') return (a.dataset.name ?? '').localeCompare(b.dataset.name ?? '');
+        if (sort === 'price') return Number(a.dataset.price) - Number(b.dataset.price);
+        return Number(b.dataset.featured) - Number(a.dataset.featured);
+      }).forEach((card) => grid.appendChild(card));
+      document.querySelectorAll('[data-category]').forEach((button) => {
+        button.classList.toggle('active', (button as HTMLElement).dataset.category === category);
+      });
+    }
+
+    search?.addEventListener('input', applyFilters);
+    categorySelect?.addEventListener('change', applyFilters);
+    sortSelect?.addEventListener('change', applyFilters);
+    document.querySelectorAll<HTMLElement>('[data-category]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (categorySelect) categorySelect.value = button.dataset.category ?? 'all';
+        applyFilters();
+      });
+    });
+
+    const initialCategory = new URLSearchParams(window.location.search).get('category');
+    if (initialCategory && categorySelect) {
+      categorySelect.value = initialCategory;
+      applyFilters();
+    }
+  </script>
+</BaseLayout>

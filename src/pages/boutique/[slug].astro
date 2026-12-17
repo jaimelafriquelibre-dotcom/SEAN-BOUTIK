@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { products, categoryLabels } from '../../data/products';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product } = Astro.props;
+---
+
+<BaseLayout title={`${product.name.fr} — SEAN`} description={product.shortDescription.fr}>
+  <Header />
+  <main id="main">
+    <div class="container">
+      <div class="product-detail">
+        <div class="product-gallery">
+          {product.gallery.map((image) => (
+            <img src={image} alt={product.name.fr} loading="eager" width="1200" height="1500" />
+          ))}
+        </div>
+        <div class="detail-info">
+          <p class="eyebrow">{categoryLabels[product.category].fr}</p>
+          <h1 data-name-fr={product.name.fr} data-name-en={product.name.en}>{product.name.fr}</h1>
+          <p class="detail-description" data-desc-fr={product.description.fr} data-desc-en={product.description.en}>{product.description.fr}</p>
+          <p class="detail-price" data-price-xof={product.basePriceXof}>{product.basePriceXof.toLocaleString('fr-FR')} FCFA</p>
+
+          <div class="detail-spec">
+            <div class="detail-row"><strong>Format</strong><span>{product.format.fr}</span></div>
+            <div class="detail-row"><strong>Ingrédients</strong><span>{product.ingredients.map((item) => item.fr).join(', ')}</span></div>
+            <div class="detail-row"><strong>Utilisation</strong><span>{product.usage.fr}</span></div>
+            <div class="detail-row"><strong>Précautions</strong><span>{product.precautions.fr}</span></div>
+          </div>
+
+          <div class="detail-actions">
+            <div class="quantity-control" aria-label="Quantité">
+              <button type="button" id="detail-minus" aria-label="Diminuer">−</button>
+              <span id="detail-quantity">1</span>
+              <button type="button" id="detail-plus" aria-label="Augmenter">+</button>
+            </div>
+            {product.available
+              ? <button class="button button-primary" type="button" data-add-product={product.id}>Ajouter au panier</button>
+              : <button class="button button-primary" type="button" disabled>Produit indisponible</button>}
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <Footer />
+
+  <script>
+    let quantity = 1;
+    const minus = document.getElementById('detail-minus');
+    const plus = document.getElementById('detail-plus');
+    const label = document.getElementById('detail-quantity');
+    const setQuantity = (value: number) => {
+      quantity = Math.max(1, Math.min(10, value));
+      if (label) label.textContent = String(quantity);
+      document.querySelector('[data-add-product]')?.setAttribute('data-quantity', String(quantity));
+    };
+    minus?.addEventListener('click', () => setQuantity(quantity - 1));
+    plus?.addEventListener('click', () => setQuantity(quantity + 1));
+  </script>
+</BaseLayout>

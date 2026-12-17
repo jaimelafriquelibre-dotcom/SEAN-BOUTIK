@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="À propos — SEAN">
+  <Header />
+  <main id="main">
+    <section class="page-hero">
+      <div class="container"><p class="eyebrow">Notre univers</p><h1 class="section-title">À propos de SEAN</h1></div>
+    </section>
+    <section class="editorial-grid">
+      <div class="editorial-image" role="img" aria-label="Rituel beauté SEAN"></div>
+      <div class="editorial-copy">
+        <p class="eyebrow">Une maison contemporaine</p>
+        <h2 class="section-title">Faire du quotidien un rituel.</h2>
+        <p>SEAN est une proposition de boutique premium autour de la beauté, du bien-être et des compléments. Cette version présente la direction artistique, les parcours d’achat et les contenus à remplacer par les informations validées de la marque.</p>
+        <p>Notre ambition : associer précision, transparence et chaleur humaine dans chaque interaction.</p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

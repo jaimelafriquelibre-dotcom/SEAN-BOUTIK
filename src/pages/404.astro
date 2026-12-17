@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Page introuvable — SEAN">
+  <Header />
+  <main id="main" class="content-page">
+    <p class="eyebrow">Erreur 404</p>
+    <h1 class="section-title">Cette page s’est égarée.</h1>
+    <p>Retournez à la boutique pour découvrir la sélection SEAN.</p>
+    <a class="button button-primary" href="/boutique">Voir la boutique</a>
+  </main>
+  <Footer />
+</BaseLayout>

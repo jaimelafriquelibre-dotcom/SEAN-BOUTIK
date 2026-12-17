@@ -1,0 +1,47 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'SEAN — Beauté, bien-être et compléments',
+  description = 'Boutique de démonstration premium SEAN.'
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#5B1025" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+    <div class="intro-overlay" id="intro-overlay" aria-hidden="true">
+      <button class="intro-skip" type="button" id="intro-skip">Passer</button>
+      <div class="intro-orbit" aria-hidden="true"></div>
+      <div class="intro-brand">
+        <span>S</span>
+        <strong>SEAN</strong>
+      </div>
+    </div>
+    <div class="demo-banner">
+      <span>DÉMONSTRATION</span>
+      Produits et informations fictifs — données commerciales à remplacer
+    </div>
+    <slot />
+    <script>
+      import '../scripts/store';
+      import '../scripts/immersive';
+    </script>
+  </body>
+</html>

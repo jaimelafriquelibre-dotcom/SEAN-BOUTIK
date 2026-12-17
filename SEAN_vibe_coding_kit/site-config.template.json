@@ -1,0 +1,33 @@
+{
+  "brandName": "SEAN",
+  "whatsappNumber": "A_REMPLACER_PAR_NUMERO_INTERNATIONAL_SANS_PLUS",
+  "defaultLocale": "fr",
+  "supportedLocales": [
+    "fr",
+    "en"
+  ],
+  "baseCurrency": "XOF",
+  "supportedCurrencies": [
+    "XOF",
+    "USD",
+    "EUR"
+  ],
+  "exchangeRates": {
+    "XOF": 1,
+    "USD": null,
+    "EUR": null,
+    "updatedAt": null,
+    "source": null
+  },
+  "socialLinks": {
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "youtube": "",
+    "linkedin": ""
+  },
+  "contactEmail": "",
+  "shippingPolicyUrl": "",
+  "privacyPolicyUrl": "",
+  "termsUrl": ""
+}

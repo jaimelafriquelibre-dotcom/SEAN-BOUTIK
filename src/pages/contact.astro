@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Contact — SEAN">
+  <Header />
+  <main id="main">
+    <section class="page-hero">
+      <div class="container"><p class="eyebrow">Nous écrire</p><h1 class="section-title">Contact</h1></div>
+    </section>
+    <section class="container contact-grid">
+      <div>
+        <p class="eyebrow">Échange direct</p>
+        <h2 class="section-title">Une question ?<br />Parlons-en.</h2>
+      </div>
+      <div>
+        <a class="contact-card" href="#" id="demo-whatsapp" aria-disabled="true"><strong>WhatsApp</strong><span>Numéro réel à configurer — données de démonstration</span></a>
+        <div class="contact-card"><strong>E-mail</strong><span>Adresse à fournir avant mise en production</span></div>
+        <div class="contact-card">
+          <strong>Réseaux sociaux</strong>
+          <span>
+            <a href="https://www.facebook.com/hiphoppourchrist/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            · <a href="https://www.tiktok.com/@hiphoppourchrist" target="_blank" rel="noopener noreferrer">TikTok</a>
+            · <a href="https://www.youtube.com/@Hip-HopPourChrist" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
